@@ -4,7 +4,7 @@ import { useState, Children, useEffect } from "react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 
 // Pagina los hijos que le pases (10 por página por defecto).
-// El contenedor usa la clase que le mandes para adaptarse a cada vista.
+// La página vive en ?page=N para que volver desde una categoría la conserve.
 export default function Paginated({
   perPage = 10,
   className,
@@ -15,12 +15,31 @@ export default function Paginated({
   children: React.ReactNode;
 }) {
   const [page, setPage] = useState(0);
+  const [restored, setRestored] = useState(false);
   const items = Children.toArray(children);
   const pages = Math.ceil(items.length / perPage);
 
+  // restaura la página desde la URL una sola vez al montar
   useEffect(() => {
-    setPage(0);
-  }, [children]);
+    if (restored) return;
+    const p = Number(new URLSearchParams(window.location.search).get("page"));
+    if (Number.isFinite(p) && p > 1) setPage(Math.min(p - 1, Math.max(0, pages - 1)));
+    setRestored(true);
+  }, [restored, pages]);
+
+  // refleja la página en la URL sin navegar (back la conserva)
+  useEffect(() => {
+    if (!restored || pages <= 1) return;
+    const url = new URL(window.location.href);
+    if (page === 0) url.searchParams.delete("page");
+    else url.searchParams.set("page", String(page + 1));
+    window.history.replaceState(null, "", url);
+  }, [page, pages, restored]);
+
+  // clampea si la lista se achica; no resetea en cada refresh del server
+  useEffect(() => {
+    setPage((p) => Math.min(p, Math.max(0, pages - 1)));
+  }, [pages]);
 
   if (pages <= 1) return <div className={className}>{items}</div>;
 

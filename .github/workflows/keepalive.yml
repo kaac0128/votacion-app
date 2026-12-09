@@ -1,0 +1,16 @@
+name: keepalive
+
+# Supabase (free) pausa el proyecto tras ~1 semana sin actividad.
+# Este ping diario mantiene el proyecto activo. Es redundante con el cron de
+# Vercel a propósito: si uno falla, el otro mantiene viva la base.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database
+        run: curl -fsS --max-time 30 https://votacion-app-silk.vercel.app/api/ping

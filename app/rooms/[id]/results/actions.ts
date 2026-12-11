@@ -19,7 +19,7 @@ export async function publishResult(_prev: ActionState, formData: FormData): Pro
   const admin = await pool.query("select 1 from rooms where id = $1 and admin_user_id = $2", [roomId, user.id]);
   if (!admin.rows[0]) return { error: "Solo el admin puede hacer eso" };
 
-  const own = await pool.query("select 1 from items where id = $1 and category_id = $2", [winnerItemId, categoryId]);
+  const own = await pool.query("select 1 from item_categories where item_id = $1 and category_id = $2", [winnerItemId, categoryId]);
   if (!own.rows[0]) return { error: "Ese objeto no pertenece a la categoría" };
 
   const { rows: existing } = await pool.query<{ attempt: number }>(

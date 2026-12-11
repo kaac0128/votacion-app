@@ -82,6 +82,11 @@ async function RevealScreen({ roomId }: { roomId: string }) {
           <ActionButton action={closeRoom} fields={{ roomId }} label="🔒 Cerrar sala y guardar en el historial" />
         )}
       </div>
+      {unrevealed > 0 && (
+        <p className="text-sm text-subtle">
+          Cada click revela una categoría; sus puntos se suman en ese momento.
+        </p>
+      )}
 
       <section className="rounded-xl border border-line/50 bg-card p-5">
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-subtle">

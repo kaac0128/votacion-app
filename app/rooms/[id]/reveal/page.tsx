@@ -46,7 +46,12 @@ async function RevealScreen({ roomId }: { roomId: string }) {
        left join categories c on c.id = v.category_id and c.room_id = m.room_id
        left join category_results r on r.category_id = c.id and r.revealed
        left join items w on w.id = r.winner_item_id
-      where m.room_id = $1 and m.user_id <> $2
+      where m.room_id = $1
+        and (m.user_id <> $2 or exists (
+          select 1 from votes v2
+            join categories c2 on c2.id = v2.category_id
+           where v2.user_id = m.user_id and c2.room_id = m.room_id
+        ))
       group by u.name, m.user_id
       order by pts desc, u.name`,
     [roomId, room.admin_user_id]

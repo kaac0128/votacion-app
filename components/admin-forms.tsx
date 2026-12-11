@@ -60,6 +60,7 @@ export function ActionButton({
         {pending ? "..." : label}
       </button>
       {state?.error && <span className="ml-2 text-xs text-danger">{state.error}</span>}
+      {state?.ok && <span className="ml-2 text-xs text-emerald-400">{state.ok}</span>}
     </form>
   );
 }

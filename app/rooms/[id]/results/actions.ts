@@ -110,6 +110,7 @@ export async function revealNext(_prev: ActionState, formData: FormData): Promis
 
   await pool.query("update category_results set revealed = true where category_id = $1", [next[0].category_id]);
   revalidatePath(`/rooms/${roomId}/reveal`);
+  revalidatePath(`/rooms/${roomId}/results`);
   revalidatePath(`/rooms/${roomId}`);
   revalidatePath(`/rooms/${roomId}/category/${next[0].category_id}`);
   return { ok: `🎉 ${next[0].name} revelada` };

@@ -333,7 +333,7 @@ async function RoomDetail({ params }: { params: Promise<{ id: string }> }) {
           <section>
             <SectionTitle icon={<Trophy weight="fill" className="h-4 w-4" />}>Puntos</SectionTitle>
             {!anyPublished ? (
-              <p className="text-sm text-subtle">Los puntos aparecen cuando el admin publique resultados.</p>
+              <p className="text-sm text-subtle">Los puntos se suman a medida que el admin revela cada categoría.</p>
             ) : (
               <ul className="flex flex-col gap-1 text-sm">
                 {totals.map((t) => (
